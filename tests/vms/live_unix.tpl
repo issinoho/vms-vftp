@@ -49,6 +49,7 @@
 4 resume get big | g
 30 resume get go on | \r
 20 resume get wait | 
+30 resume get wait more | 
 2 resume to local | \x09
 2 resume local big | f\x05\x15BIG.BIN\r
 2 resume local big last | \eOP\e[B
@@ -56,6 +57,9 @@
 4 resume put again | n
 30 resume replace big | y
 20 resume put wait | 
+30 resume put wait 2 | 
+30 resume put wait 3 | 
+30 resume put wait 4 | 
 2 local u | f\x05\x15U.TXT\r
 2 local u last | \eOP\e[B
 6 put u | p

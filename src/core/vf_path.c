@@ -196,6 +196,12 @@ int vf_local_dirname(const char *remote, int ods5, char *out, size_t size)
     n = strlen(out);
     if (n && out[n - 1] == '.') out[n - 1] = '\0';
     if (!out[0]) { vf_strlcpy(out, "UNNAMED", size); changed = 1; }
+    /* only hyphens: in a directory specification "-" is the parent, "--" the
+       grandparent, so a server's "-" would put its files above the target */
+    if (out[strspn(out, "-")] == '\0') {
+        for (n = 0; out[n]; n++) out[n] = '_';
+        changed = 1;
+    }
     return changed;
 }
 

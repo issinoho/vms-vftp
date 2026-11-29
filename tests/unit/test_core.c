@@ -124,6 +124,17 @@ static void test_path(void)
     CHECK(vf_local_dirname("my dir", 1, b, sizeof b)); CHECKS(b, "my^_dir");
     CHECK(!vf_local_dirname("data", 0, b, sizeof b)); CHECKS(b, "DATA");
     CHECK(vf_local_dirname("v1.2", 0, b, sizeof b)); CHECKS(b, "V1_2");
+    /* only hyphens would be the parent, the grandparent... */
+    CHECK(vf_local_dirname("-", 1, b, sizeof b)); CHECKS(b, "_");
+    CHECK(vf_local_dirname("--", 1, b, sizeof b)); CHECKS(b, "__");
+    CHECK(vf_local_dirname("---", 0, b, sizeof b)); CHECKS(b, "___");
+    CHECK(vf_local_dirname("-", 0, b, sizeof b)); CHECKS(b, "_");
+    CHECK(!vf_local_dirname("a-b", 1, b, sizeof b)); CHECKS(b, "a-b");
+    CHECK(!vf_local_dirname("-a", 1, b, sizeof b)); CHECKS(b, "-a");
+    CHECK(!vf_local_dirname("a-", 1, b, sizeof b)); CHECKS(b, "a-");
+    CHECK(vf_local_dirname("-.-", 1, b, sizeof b)); CHECKS(b, "-^.-");
+    vf_dirbase("-.DIR;1", b, sizeof b); CHECKS(b, "-");
+    CHECK(!vf_local_name("-", 1, b, sizeof b)); CHECKS(b, "-");
     vf_remote_name("NOTES.TXT;1", b, sizeof b); CHECKS(b, "notes.txt");
     vf_remote_name("LICENSE.;1", b, sizeof b); CHECKS(b, "license");
     vf_remote_name("ReadMe.md;2", b, sizeof b); CHECKS(b, "ReadMe.md");

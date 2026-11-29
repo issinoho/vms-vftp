@@ -470,3 +470,19 @@ makes files 0664, so go-r gave 0620 (`SITE CHMOD 620 moved.txt`).
   (%PCSI-I-FORCEDUPG, T0.1-0 implicitly removed); test_installed.com showed the
   Open form and "VFTP 0.1.1 help", and the transcript has the LOCAL title in
   ESC[0;36;40;7m and no red on either node.
+
+## N23. 0.1.2: a server's directory "-" or "--" (2026-11-29, src/core/vf_path.c)
+
+- In a VMS directory specification "-" is the parent and "--" the grandparent, so a
+  Get of a tree holding a directory of that name wrote its files one or two levels
+  above the target. Seen on x86 with 0.1.1 against a hostile SFTP server; with 0.1.2
+  the files stay inside. vf_local_dirname now turns a name of hyphens alone into
+  underscores. A file called "-" is not affected (tests/unit/test_core.c).
+- live_unix.sh failed nine checks on x86 with the fix, and the same nine with 0.1.1's
+  code: the 10 MB resumed Get and the replacing Put took longer than the script's
+  waits. With longer waits in live_unix.tpl, and nothing else changed, all 13 pass
+  (one run). Why the transfers are slower than on 2026-11-03 was not looked into.
+- 0.1.2 (PCSI T0.1-2) on x86: @build_vms TEST 191, 45 and 247 checks, PLAT 41, none
+  failed; live_unix.sh 13 and live_dirs.sh 14 passed; PRODUCT INSTALL upgraded T0.1-1
+  in place; test_installed.com showed the Open form and "VFTP 0.1.2 help". Not rerun:
+  live_unix_ftp.sh and SCP to Unix. IA64: not built (node unavailable), still 0.1.1.
